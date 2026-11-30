@@ -79,6 +79,7 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | jd_wmjq.py            | 外卖抢金券    |
 | jd_wyqdzx.py          | 网页签到中心   |
 | jd_yhfg.py            | 月黑风高     |
+| jd_yjwc.py            | 一键完成     |
 | jd_xpjb.py            | 新品金榜     |
 | jd_xqmh.py            | 新奇盲盒     |
 | jd_zbcj.py            | 直播抽奖     |
