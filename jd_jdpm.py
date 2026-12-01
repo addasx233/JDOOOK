@@ -2,7 +2,7 @@
 '''
 new Env('京豆拍卖');
 0 6 * * * jd_jdpm.py
-版本：20261115
+版本：20261201
 '''
 import os
 import sys
