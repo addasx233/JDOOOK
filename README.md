@@ -81,7 +81,6 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | jd_wyqdzx.py          | 网页签到中心   |
 | jd_yhfg.py            | 月黑风高     |
 | jd_yjwc.py            | 一键完成     |
-| jd_xpjb.py            | 新品金榜     |
 | jd_xqmh.py            | 新奇盲盒     |
 | jd_zbcj.py            | 直播抽奖     |
 | jd_zddd.py            | 种豆得豆     |
@@ -115,9 +114,6 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | `FISH_ASSIST_PRIORITY` | 可选，只给捕鱼助力用。被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，其余号按这个名单助力。邀请码缓存在 `cache/fish_invite.json`，取到时打印出来。 |
 | `FISH_ASSIST_CODE` | 可选，只给捕鱼助力用。直接指定被助力的邀请码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteCode` 的分享链接。排在优先 pin 之后。和自己缓存里的邀请码相同则跳过。 |
 | `FISH_ASSIST_TIMES` | 可选，只给捕鱼助力用。每个邀请码最多被助力成功的次数。不填则 10 次。作者、优先 pin 和指定邀请码被助力到这个数后，后面的账号不再助力它。 |
-| `XPJB_ASSIST_PRIORITY` | 可选，只给新品金榜用。指定被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，后面的号先助力第一个号，再按这个名单。助力码缓存在 `cache/xpjb_invite.json`，已有的不覆盖。 |
-| `XPJB_ASSIST_CODE` | 可选，只给新品金榜用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `shareUuid` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
-| `XPJB_ASSIST_TIMES` | 可选，只给新品金榜用。每个助力码最多被助力成功的次数。不填则 5 次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
 | `QQG_ASSIST_PRIORITY` | 可选，只给全球购用。指定被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，后面的号先助力第一个号，再按这个名单。邀请码缓存在 `cache/qqg_invite.json`，已有的不覆盖。 |
 | `QQG_ASSIST_CODE` | 可选，只给全球购用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviter` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
 | `QQG_ASSIST_TIMES` | 可选，只给全球购用。每个助力码最多被助力成功的次数。不填则 10 次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
