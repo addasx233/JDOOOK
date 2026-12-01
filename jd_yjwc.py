@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 '''
 new Env('一键完成');
-1 1 1 1 1 1
-版本：20261130
+1 1 1 1 1 1 jd_yjwc.py
+版本：20261201
 '''
 import os
 import sys

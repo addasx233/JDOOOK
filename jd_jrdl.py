@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 '''
 new Env('金融集电量');
-0 0 31 2 * jd_jrdl.py
-版本：20261124
+1 1 1 1 1 1 jd_jrdl.py
+版本：20261201
 '''
 import os
 import sys
