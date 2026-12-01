@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 '''
 new Env('家电赚金币');
-28 8 * * * jd_jdzjb.py
+28 8,20 * * * jd_jdzjb.py
 版本：20261201
 '''
 import os
