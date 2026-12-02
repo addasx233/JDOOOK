@@ -2,7 +2,7 @@
 '''
 new Env('新奇盲盒');
 26 5 * * * jd_xqmh.py
-版本：20261127
+版本：20261202
 '''
 import os
 import sys
