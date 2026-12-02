@@ -176,6 +176,19 @@ class ProxyPool:
             self.upstream = proxy
         print(f"使用代理 {proxy}")
 
+    def adopt(self, proxy: str) -> None:
+        """直接使用作者服务器下发的一条 ip:port。"""
+        text = str(proxy or "").strip()
+        if not text:
+            return
+        if not text.startswith("http://") and not text.startswith("https://"):
+            text = "http://" + text
+        self._listen()
+        self.bypass = False
+        with self._lock:
+            self.upstream = text
+        print(f"使用代理 {text}")
+
     def _listen(self) -> None:
         if self._server is not None:
             return
