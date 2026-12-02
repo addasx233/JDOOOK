@@ -26,18 +26,16 @@ class _PayloadLoader(importlib.abc.Loader):
 
 
 class _PayloadFinder(importlib.abc.MetaPathFinder):
-    """分享目录里没有明文的依赖，从密文加载。已有的明文文件仍走普通导入。"""
+    """有密文就从密文加载。入口旁边的 .py 只是给青龙直接运行的加载器，import 时不能走它。"""
 
     def find_spec(self, fullname, path, target=None):
         if path is not None or "." in fullname or fullname.startswith("_"):
             return None
         root = os.path.dirname(os.path.abspath(__file__))
-        origin = os.path.join(root, fullname + ".py")
-        if os.path.isfile(origin):
-            return None
         blob_path = os.path.join(root, "_payload", fullname + ".py.bin")
         if not os.path.isfile(blob_path):
             return None
+        origin = os.path.join(root, fullname + ".py")
         loader = _PayloadLoader(blob_path, origin)
         return importlib.machinery.ModuleSpec(fullname, loader, origin=origin)
 
