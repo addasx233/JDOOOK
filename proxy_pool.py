@@ -104,7 +104,8 @@ class ProxyPool:
 
     def attempt(self, func, *, watch_hot: bool = True):
         last = None
-        for _ in range(6):
+        denied = 0
+        for _ in range(8):
             try:
                 result = func()
             except HotSkip:
@@ -114,6 +115,11 @@ class ProxyPool:
                 if self.revive(exc):
                     continue
                 raise
+            if _status_code(result) == 403 and self.enabled() and not self.bypass and denied < 2:
+                denied += 1
+                print(f"HTTP 403，更换代理后重试（{denied}/2）")
+                self.refresh("HTTP 403，更换代理")
+                continue
             text = _response_text(result)
             if text is not None and watch_hot and self.watch(text):
                 continue
@@ -274,6 +280,20 @@ def _hot_note(text: str) -> str:
     start = raw.find("火爆")
     snippet = raw[max(0, start - 24): start + 36].replace("\n", " ").strip()
     return f"：{snippet}" if snippet else ""
+
+
+def _status_code(result) -> int:
+    if hasattr(result, "status_code"):
+        try:
+            return int(result.status_code or 0)
+        except (TypeError, ValueError):
+            return 0
+    if isinstance(result, dict) and result.get("status") is not None:
+        try:
+            return int(result.get("status") or 0)
+        except (TypeError, ValueError):
+            return 0
+    return 0
 
 
 def _response_text(result):
