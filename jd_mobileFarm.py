@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 '''
 new Env('东东农场');
-版本：20261201
+版本：20261202
 '''
 import os
 import sys
