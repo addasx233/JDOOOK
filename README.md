@@ -129,6 +129,9 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | `PLANT_ASSIST_PRIORITY` | 可选，只给种豆得豆用。被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，再按这个名单。邀请码缓存在 `cache/plant_invite.json`，已有的不覆盖。 |
 | `PLANT_ASSIST_CODE` | 可选，只给种豆得豆用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviter` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
 | `PLANT_ASSIST_TIMES` | 可选，只给种豆得豆用。每个助力码最多被助力成功的次数。不填则 17 次。作者、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
+| `AUCTION_ASSIST_PRIORITY` | 可选，只给京豆拍卖用。指定被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，后面的号先助力第一个号，再按这个名单。助力码缓存在 `cache/auction_invite.json`，已有的不覆盖。 |
+| `AUCTION_ASSIST_CODE` | 可选，只给京豆拍卖用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteCode` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
+| `AUCTION_ASSIST_TIMES` | 可选，只给京豆拍卖用。每个助力码最多被助力成功的次数。不填则 10 次。每个账号只能助力一次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
 | `AUCTION_GUESS_RANDOM` | 可选，只给京豆拍卖用。设为 1 时，题目里没有正确答案就从选项里随便猜。不设就只在题目带了正确答案时才猜。 |
 | `KDXG_UNIONID` | 可选，只给快递小哥用。`pt_pin=微信unionId`，用 `&` 或换行分隔。不填则用账号缓存里的 unionId。写上后记进这个号的缓存。 |
 | `LIVE_LOTTERY_URL` | 可选，只给直播抽奖用。直播间链接，可多行。一行里可以夹别的文字，有几个链接就认几个，可以是 u.jd.com 短链。不是直播间地址的内容跳过。 |
