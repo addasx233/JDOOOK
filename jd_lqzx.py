@@ -2,7 +2,7 @@
 '''
 new Env('领券中心');
 21 12 * * * jd_lqzx.py
-版本：20261115
+版本：20261203
 '''
 import os
 import sys

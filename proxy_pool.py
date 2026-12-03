@@ -80,7 +80,9 @@ class ProxyPool:
 
     def request(self, method, url, **kwargs):
         # 网页签到没有手机抓包，plain=True 走普通 HTTPS，不套 JA4。
+        # watch_hot 为假时，正文里的「火爆」不换代理、不跳过账号。会场页面自己会嵌这段文案。
         plain = bool(kwargs.pop("plain", False))
+        watch_hot = bool(kwargs.pop("watch_hot", True))
 
         def once():
             proxy = self.proxies()
@@ -100,11 +102,13 @@ class ProxyPool:
                 return ja4_request(method, url, **kwargs)
             return requests.request(method, url, **kwargs)
 
-        return self.attempt(once)
+        return self.attempt(once, watch_hot=watch_hot)
 
     def attempt(self, func, *, watch_hot: bool = True):
         last = None
         denied = 0
+        # 这一次请求自己数连续火爆。账号级计数会被同时跑的通用助力清掉，数不满 3 次就抛「请求失败」。
+        local_hot = 0
         for _ in range(8):
             try:
                 result = func()
@@ -121,12 +125,23 @@ class ProxyPool:
                 self.refresh("HTTP 403，更换代理")
                 continue
             text = _response_text(result)
-            if text is not None and watch_hot and self.watch(text):
+            if text is not None and watch_hot and "火爆" in text:
+                local_hot += 1
+                self.hot = local_hot
+                print(f"活动火爆（连续 {local_hot}/{HOT_LIMIT}）{_hot_note(text)}")
+                if local_hot >= HOT_LIMIT:
+                    raise HotSkip(f"连续火爆 {HOT_LIMIT} 次，跳过当前账号")
+                if self.enabled() and not self.bypass:
+                    self.refresh("活动火爆，更换代理")
+                time.sleep(5)
                 continue
+            if text:
+                local_hot = 0
+                self.hot = 0
             return result
         if isinstance(last, Exception):
             raise last
-        raise RuntimeError("请求失败")
+        raise HotSkip(f"连续火爆 {HOT_LIMIT} 次，跳过当前账号")
 
     def watch(self, text: str) -> bool:
         """响应里出现火爆时返回 True，调用方应重试。连续 3 次则跳过账号。"""
