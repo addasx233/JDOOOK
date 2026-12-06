@@ -2,7 +2,7 @@
 '''
 new Env('手机馆');
 32 17 * * * jd_sjg.py
-版本：20261204
+版本：20261206
 '''
 import os
 import sys
