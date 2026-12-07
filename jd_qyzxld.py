@@ -2,7 +2,7 @@
 '''
 new Env('权益中心领豆');
 11 15 * * * jd_qyzxld.py
-版本：20261115
+版本：20261207
 '''
 import os
 import sys

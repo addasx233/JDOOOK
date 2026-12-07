@@ -2,7 +2,7 @@
 '''
 new Env('零散小豆');
 4 13 * * * jd_lsxd.py
-版本：20261120
+版本：20261207
 '''
 import os
 import sys
