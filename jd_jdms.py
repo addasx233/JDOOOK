@@ -2,7 +2,7 @@
 '''
 new Env('京东秒杀');
 18 5 * * * jd_jdms.py
-版本：20261115
+版本：20261209
 '''
 import os
 import sys
