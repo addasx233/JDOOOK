@@ -2,7 +2,7 @@
 '''
 new Env('京东惊喜');
 35 4 * * * jd_jdjx.py
-版本：20261115
+版本：20261211
 '''
 import os
 import sys
