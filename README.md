@@ -4,21 +4,23 @@
 
 每个账号必须有自己的真实抓包，缺一项就打印缺什么并跳过。不能拿别的号或脚本里的值顶上。信息保存在 `cache/accounts/<pt_pin>.json`。
 
-优先用 iPhone 抓的 Cookie。用 Stream 抓 `api.m.jd.com`，点右上角复制 cURL，整段贴进 `JD_COOKIE`。安卓环境抓的没测过，可能会有问题。
+优先用 iPhone 抓的 Cookie。用 Stream 抓 `api.m.jd.com`，点右上角复制 cURL，整段贴进 `JD_COOKIE`。安卓用下面这一套检测，HAR 或 curl 都可以。
 
 | 必填 | 抓包里的名字 | 要求 |
 | --- | --- | --- |
 | `pt_key`、`pt_pin` | Cookie | 登录态 |
 | `user_agent` | `User-Agent` | 以 `jdapp;` 开头，并且能看出系统版本；`ep` 就在里面，整段别裁 |
-| `uuid` | `uuid` | 32 到 40 位十六进制 |
+| `uuid` | `uuid` | iPhone 必填，32 到 40 位十六进制。安卓可以没有 |
 | `eid_token` | `x-api-eid-token` | `jdd` 开头，长度 100–400 |
 | `d_brand`、`d_model` | `d_brand`、`d_model` | 明文机型，密文丢掉 |
 | `os_version` | `osVersion` | 如 `18.5` |
 | `build` | `build` | 5 到 8 位数字；没抓到时自动从 UA 的 `appBuild` 取 |
 | `client_version` | `clientVersion` | App 版本；没抓到时自动从 `jdapp` UA 取 |
 
+**安卓检测**：UA 以 `jdapp;android` 开头就按安卓号检查。`pt_key`、`pt_pin` 仍从带这两项的 Cookie 取。`uuid` 不卡。`osVersion` 没有明文时，从 UA 里的 `Android 15` 取。`d_model` 没有明文时，从 UA 里的机型取，例如 `V2231A`。`d_brand` 没有明文时，用同一份抓包里的 `partner`，例如 `vivo`。`x-api-eid-token`、`partner`、`build`、`clientVersion` 可以来自同一份 HAR 里不带 `pt_key` 的原生请求，但这一份 HAR 只能有一个 `pt_pin`。`uuid`、`d_brand`、`d_model`、`osVersion` 若是 `R4iS` 开头的密文，仍然丢掉。缺安卓必填项时打印缺什么并跳过。
+
 **按脚本才需要**：`wg_token`（抓包名 `wg-sdk-token`，`jdd01` 开头、长度至少 100）。
-只有 `task_wegame`（weGame）、`jd_ttgjd`（天天刮京豆）、`task_ap`（ap 活动）、
+只有 `task_wegame`（weGame）、`jd_ttgjd`（天天刮京豆）、`jd_gjdzl`（刮京豆助力）、`task_ap`（ap 活动）、
 `jd_yyy`（摇一摇）、`task_finance` / `task_fish`（金融、捕鱼）这几条线会发这个字段。
 没有它的账号照样能跑其它脚本，跑到这几条线时会打印「缺少 wg-sdk-token」并跳过该账号。
 
@@ -28,7 +30,7 @@
 
 `screen`、`openudid` 可以不写。没有 `openudid` 时用 `uuid`。`h5st` 每次请求现签，不写进缓存。
 
-系统版本只认这些：iOS 13、14–15、16–17、18–19、26–27，Android 10–16。iOS 27 先用 iOS 26 的 ClientHello。
+系统版本只认这些：iOS 13、14–15、16–17、18–19、26–27，Android 10–17。iOS 27 先用 iOS 26 的 ClientHello。安卓 17 先用安卓 10–16 的 ClientHello。
 
 `JD_COOKIE` 可以是 HAR、curl，或用分号把上面的字段串起来。`User-Agent` 里面的分号不用转义，下一段以字段名加等号开头。多账号用 `&`、换行，或下一段直接以 `;pt_key=` 接上。只填 `pt_key` 和 `pt_pin` 时，用这个账号已有的缓存，没有或不全就跳过。设备信息写入缓存后，对应的 `JD_COOKIE` 会改成 `pt_key=...;pt_pin=...;`，下次不再重复写入。没写全的账号保持原样。
 
@@ -81,6 +83,7 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | jd_sytj.py            | 收益统计     |
 | jd_sjq.py             | 手机圈      |
 | jd_shdt.py            | 守护豆田     |
+| jd_hxj.py             | 滑雪季      |
 | jd_ttgjd.py           | 天天挂京豆    |
 | jd_wmjq.py            | 外卖抢金券    |
 | jd_wyqdzx.py          | 网页签到中心   |
@@ -138,6 +141,10 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | `AUCTION_ASSIST_CODE` | 可选，只给京豆拍卖用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteCode` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
 | `AUCTION_ASSIST_TIMES` | 可选，只给京豆拍卖用。每个助力码最多被助力成功的次数。不填则 10 次。每个账号只能助力一次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
 | `AUCTION_GUESS_RANDOM` | 可选，只给京豆拍卖用。设为 1 时，题目里没有正确答案就从选项里随便猜。不设就只在题目带了正确答案时才猜。 |
+| `HXJ_ASSIST_PRIORITY` | 可选，只给滑雪季用。指定被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。第一个号先助力作者，后面的号先助力第一个号，再按这个名单。助力码缓存在 `cache/hxj_invite.json`，已有的不覆盖。 |
+| `HXJ_ASSIST_CODE` | 可选，只给滑雪季用。直接指定被助力的助力码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteId` 的分享链接。排在优先 pin 之后。和自己缓存里的助力码相同则跳过。 |
+| `HXJ_ASSIST_TIMES` | 可选，只给滑雪季用。每个助力码最多被助力成功的次数。不填则 10 次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
+| `HXJ_JOIN` | 可选，只给滑雪季用。设为 1 时做店铺入会。不填则不做。 |
 | `KDXG_UNIONID` | 可选，只给快递小哥用。`pt_pin=微信unionId`，用 `&` 或换行分隔。不填则用账号缓存里的 unionId。写上后记进这个号的缓存。 |
 | `LIVE_LOTTERY_URL` | 可选，只给直播抽奖用。直播间链接，可多行。一行里可以夹别的文字，有几个链接就认几个，可以是 u.jd.com 短链。不是直播间地址的内容跳过。 |
 | `FARM_BROWSER` | 可选。Chrome / Chromium / Edge 的可执行文件路径。不填就自动找。 |

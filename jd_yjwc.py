@@ -2,7 +2,7 @@
 '''
 new Env('一键完成');
 1 1 1 1 1 1 jd_yjwc.py
-版本：20261201
+版本：20261221
 '''
 import os
 import sys
