@@ -2,7 +2,7 @@
 '''
 new Env('小说赚钱');
 0 20 * * * jd_xszq.py
-版本：20261223
+版本：20261224
 '''
 import os
 import sys

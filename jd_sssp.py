@@ -2,7 +2,7 @@
 '''
 new Env('刷视频');
 0 21 * * * jd_sssp.py
-版本：20261223
+版本：20261224
 '''
 import os
 import sys
