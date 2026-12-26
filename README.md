@@ -123,6 +123,7 @@ pt_key=xxx;pt_pin=jd_xxx;User-Agent=jdapp;iPhone;16.1.50;;;M/5.0;appBuild/171135
 | `FARM_ASSIST_PRIORITY` | 可选，只给东东农场用。优先被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。这些号先跑，做任务时把助力码写入 `cache/farm_invite.json`，已有的不覆盖。不在开头集中获取。每个号助力成功一次即停，原来顺序里的前 2 个号先助力作者，然后按这个名单，再按 `FARM_ASSIST_CODE`，它们都被助力满 `FARM_ASSIST_TIMES` 次后再随机帮其他号。 |
 | `FARM_ASSIST_CODE` | 可选，只给东东农场用。直接指定被助力的邀请码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteCode` 的分享链接。排在优先 pin 之后、随机互助力之前。和自己缓存里的邀请码相同则跳过。 |
 | `FARM_WATER_SECONDS` | 可选，东东农场和京东特价农场用。成功浇水之间的间隔秒数。不填则 3 秒。 |
+| `FARM_WATER_TIMES` | 可选，东东农场和京东特价农场用。每个账号最多浇水次数。不填则浇到剩 200g。填了也仍留 200g。 |
 | `TJNC_ASSIST_PRIORITY` | 可选，只给京东特价农场用。被助力的 `pt_pin`，按顺序写，用 `&` 或逗号分隔。不填则用 `JD_ASSIST_PIN`。前两个号先助力作者，其他号先助力第一个号，再按这个名单。邀请码缓存在 `cache/jdtjnc_invite.json`，已有的不覆盖。 |
 | `TJNC_ASSIST_CODE` | 可选，只给京东特价农场用。直接指定被助力的邀请码，按顺序写，用 `&` 或逗号分隔。也可以贴带 `inviteCode` 的分享链接。排在优先 pin 之后。和自己缓存里的邀请码相同则跳过。 |
 | `TJNC_ASSIST_TIMES` | 可选，只给京东特价农场用。每个助力码最多被助力成功的次数。不填则 35 次。每个账号只能助力一次。作者、第一个号、优先 pin 和指定助力码被助力到这个数后，后面的账号不再助力它。 |
